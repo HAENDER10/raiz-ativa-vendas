@@ -396,4 +396,72 @@
         </div>
         <div class="kpi-box">
           <div class="kpi-title">Total de Descontos</div>
-          <div class="kpi-value" id="kpiDescontos" style="color:
+          <div class="kpi-value" id="kpiDescontos" style="color:var(--warn-border)">R$ 0,00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-banner" id="alertaBanner">
+      <div>
+        <strong>⚠️ Atenção: Alerta de Renovação!</strong>
+        <div id="alertaTexto" class="subtitle"></div>
+      </div>
+      <button type="button" id="btnNotif" class="btn-primary btn-small">Ativar Avisos no PC</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h2 id="formTitulo" style="margin:0;font-size:17px">➕ Registrar Nova Venda</h2>
+          <button type="button" id="btnCancelarEdicao" class="btn-small" style="display:none">Cancelar</button>
+        </div>
+
+        <form id="formVenda">
+          <div class="field">
+            <label for="nome">Nome do Cliente</label>
+            <input type="text" id="nome" required placeholder="Ex: João da Silva" />
+          </div>
+
+          <div class="field">
+            <label for="telefone">WhatsApp (DDD + Número)</label>
+            <input type="text" id="telefone" required placeholder="38999998888" />
+          </div>
+
+          <div class="field">
+            <label for="canalVenda">Canal da Venda</label>
+            <select id="canalVenda">
+              <option value="site">🌐 Site (E-commerce)</option>
+              <option value="clinica">🏥 Clínica (Presencial)</option>
+              <option value="online">📲 WhatsApp / Online Direct</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="dataCompra">Data da Compra</label>
+            <input type="date" id="dataCompra" required />
+          </div>
+
+          <div class="field">
+            <label for="kit">Kit Adquirido</label>
+            <select id="kit">
+              <option value="1-frasco">1 Frasco (30-60 dias) - R$ 124,90</option>
+              <option value="3-frascos">Kit 3 Frascos (Tratamento 6 Meses) - R$ 299,00</option>
+              <option value="6-frascos">Kit 6 Frascos (Tratamento Completo) - R$ 540,00</option>
+            </select>
+          </div>
+
+          <div class="row-2 field">
+            <div>
+              <label for="valorBruto">Valor Base (R$)</label>
+              <input type="number" id="valorBruto" step="0.01" min="0" value="124.90" />
+            </div>
+            <div>
+              <label for="desconto">Desconto (R$)</label>
+              <input type="number" id="desconto" step="0.01" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="discounts">
+            <button type="button" class="btn-small" data-pct="5">-5%</button>
+            <button type="button" class="btn-small" data-pct="10">-10%</button>
+            <button type="button" class="btn-small" data-desc="15">-R$ 15</button>
