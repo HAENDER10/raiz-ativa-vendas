@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão de Vendas - Raiz Ativa / Minoxidil</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-soft: #ecfdf5;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --muted-card-bg: #f9fafb;
+      --muted-card-border: #d1d5db;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: #d97706;
+      --warn-text: #fcd34d;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-border: #dc2626;
+      --danger-text: #fca5a5;
+      --muted-card-bg: rgba(148, 163, 184, 0.08);
+      --muted-card-border: #475569;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 22px;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    button:hover { opacity: 0.92; }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-small {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .btn-active-tag {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .report-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .report-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .kpi-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    .alert-banner {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .field { margin-bottom: 12px; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .discounts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      max-width: 280px;
+      flex: 1 1 200px;
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-buttons button.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .sale-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sale-card.alert {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+
+    .sale-card.expired {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .sale-card.sem-resposta {
+      border-color: var(--warn-border);
+      background: var(--muted-card-bg);
+    }
+
+    .sale-card.nao-quer-mais {
+      border-color: var(--muted-card-border);
+      background: var(--muted-card-bg);
+      opacity: 0.85;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-neutral {
+      background: rgba(148, 163, 184, 0.2);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .badge-canal {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 600;
+    }
+
+    body.dark .badge-canal {
+      background: rgba(3, 105, 161, 0.25);
+      color: #7dd3fc;
+    }
+
+    .badge-sem-resposta {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .badge-nao-quer {
+      background: rgba(107, 114, 128, 0.18);
+      color: var(--muted);
+      border: 1px solid var(--muted-card-border);
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 32px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card header">
+      <div>
+        <h1 class="title">🌿 Raiz Ativa &amp; Minoxidil</h1>
+        <p class="subtitle">
+          Recompra em 60 Dias • Total Geral Histórico: <strong id="totalFaturado">R$ 0,00</strong>
+          <span id="statusSync" style="margin-left:8px"></span>
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" id="btnAtualizar">🔄 Atualizar</button>
+        <button type="button" id="btnExportar">📤 Exportar Backup</button>
+        <button type="button" id="btnImportar">📥 Importar Backup</button>
+        <input type="file" id="inputArquivo" accept=".json,application/json" style="display:none" />
+        <button type="button" id="btnSom">🔔 Som Ativo</button>
+        <button type="button" id="btnTestarSom">🔊 Testar Som</button>
+        <button type="button" id="btnTema">🌙 Escuro</button>
+      </div>
+    </div>
+
+    <div class="report-card">
+      <div class="report-header">
+        <h2 style="margin:0;font-size:16px;display:flex;align-items:center;gap:8px">
+          📊 Relatório de Vendas do Mês
+        </h2>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+          <div>
+            <label for="canalFiltro" style="margin:0;font-size:11px">Canal:</label>
+            <select id="canalFiltro" style="padding:4px 8px;font-size:12px;width:auto">
+              <option value="todos">Todos os Canais</option>
+              <option value="site">🌐 Site</option>
+              <option value="clinica">🏥 Clínica</option>
+              <option value="online">📲 WhatsApp / Online</option>
+            </select>
+          </div>
+          <div>
+            <label for="mesFiltro" style="margin:0;font-size:11px">Mês de Referência:</label>
+            <input type="month" id="mesFiltro" style="padding:4px 8px;font-size:12px;width:auto" />
+          </div>
+        </div>
+      </div>
+
+      <div class="report-grid">
+        <div class="kpi-box">
+          <div class="kpi-title">Faturamento no Mês</div>
+          <div class="kpi-value" id="kpiFaturamento">R$ 0,00</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-title">Vendas Realizadas</div>
+          <div class="kpi-value" id="kpiQtdVendas">0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-title">Ticket Médio</div>
+          <div class="kpi-value" id="kpiTicketMedio">R$ 0,00</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-title">Total de Descontos</div>
+          <div class="kpi-value" id="kpiDescontos" style="color:var(--warn-border)">R$ 0,00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-banner" id="alertaBanner">
+      <div>
+        <strong>⚠️ Atenção: Alerta de Renovação!</strong>
+        <div id="alertaTexto" class="subtitle"></div>
+      </div>
+      <button type="button" id="btnNotif" class="btn-primary btn-small">Ativar Avisos no PC</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h2 id="formTitulo" style="margin:0;font-size:17px">➕ Registrar Nova Venda</h2>
+          <button type="button" id="btnCancelarEdicao" class="btn-small" style="display:none">Cancelar</button>
+        </div>
+
+        <form id="formVenda">
+          <div class="field">
+            <label for="nome">Nome do Cliente</label>
+            <input type="text" id="nome" required placeholder="Ex: João da Silva" />
+          </div>
+
+          <div class="field">
+            <label for="telefone">WhatsApp (DDD + Número)</label>
+            <input type="text" id="telefone" required placeholder="38999998888" />
+          </div>
+
+          <div class="field">
+            <label for="canalVenda">Canal da Venda</label>
+            <select id="canalVenda">
+              <option value="site">🌐 Site (E-commerce)</option>
+              <option value="clinica">🏥 Clínica (Presencial)</option>
+              <option value="online">📲 WhatsApp / Online Direct</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="dataCompra">Data da Compra</label>
+            <input type="date" id="dataCompra" required />
+          </div>
+
+          <div class="field">
+            <label for="kit">Kit Adquirido</label>
+            <select id="kit">
+              <option value="1-frasco">1 Frasco (30-60 dias) - R$ 124,90</option>
+              <option value="3-frascos">Kit 3 Frascos (Tratamento 6 Meses) - R$ 299,00</option>
+              <option value="6-frascos">Kit 6 Frascos (Tratamento Completo) - R$ 540,00</option>
+            </select>
+          </div>
+
+          <div class="row-2 field">
+            <div>
+              <label for="valorBruto">Valor Base (R$)</label>
+              <input type="number" id="valorBruto" step="0.01" min="0" value="124.90" />
+            </div>
+            <div>
+              <label for="desconto">Desconto (R$)</label>
+              <input type="number" id="desconto" step="0.01" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="discounts">
+            <button type="button" class="btn-small" data-pct="5">-5%</button>
+            <button type="button" class="btn-small" data-pct="10">-10%</button>
+            <button type="button" class="btn-small" data-desc="15">-R$ 15</button>
+            <button type="button" class="btn-small" id="btnLimparDesc">Limpar desc.</button>
+          </div>
+
+          <div class="total-box">
+            <span>Valor Final da Venda:</span>
+            <span id="valorFinalPreview">R$ 124,90</span>
+          </div>
+
+          <div class="field">
+            <label for="statusContato">Situação do Cliente na Recompra</label>
+            <select id="statusContato">
+              <option value="ativo">🟢 Acompanhamento Ativo</option>
+              <option value="sem_resposta">🔇 Não respondeu mensagens</option>
+              <option value="nao_quer_mais">🚫 Não quer comprar mais</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="observacao">Observações / Anotações</label>
+            <textarea id="observacao" rows="2" placeholder="Ex: Desconto à vista ou motivo de recusa"></textarea>
+          </div>
+
+          <button type="submit" id="btnSalvar" class="btn-primary" style="width:100%;padding:12px">
+            Salvar Registro de Venda
+          </button>
+        </form>
+      </div>
+
+      <div>
+        <div class="card filters-bar">
+          <input type="text" id="busca" class="search-input" placeholder="🔍 Buscar cliente ou WhatsApp..." />
+          <div class="filter-buttons">
+            <button type="button" data-filtro="todos" class="active" id="fTodos">Todos (0)</button>
+            <button type="button" data-filtro="pendentes" id="fPendentes">⚠️ Alertas (0)</button>
+            <button type="button" data-filtro="em_dia" id="fEmDia">✅ Em dia</button>
+            <button type="button" data-filtro="encerrados" id="fEncerrados">🚫 / 🔇 Sem retorno (0)</button>
+          </div>
+        </div>
+
+        <div id="listaVendas"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbwqFImAmdbu0gfG2CUNhen4MBGJS-Nwd-Zmc6BGVqBoFgsTyLKZRKbab0e6HcjgpYvp/exec";
+
+    const KITS_MAP = {
+      '1-frasco': { nome: '1 Frasco (30-60 dias)', valor: 124.90 },
+      '3-frascos': { nome: 'Kit 3 Frascos (Tratamento 6 Meses)', valor: 299.00 },
+      '6-frascos': { nome: 'Kit 6 Frascos (Tratamento Completo)', valor: 540.00 }
+    };
+
+    const CANAIS_MAP = {
+      'site': '🌐 Site',
+      'clinica': '🏥 Clínica',
+      'online': '📲 Online/WhatsApp'
+    };
+
+    let vendas = [];
+    let filtroAtual = 'todos';
+    let buscaAtual = '';
+    let editandoId = null;
+    let somAtivo = true;
+
+    const el = (id) => document.getElementById(id);
+
+    function moeda(v) {
+      return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function hojeISO() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function mesAnoAtualISO() {
+      const d = new Date();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      return d.getFullYear() + '-' + m;
+    }
+
+    function parseDataLocal(dataStr) {
+      if (!dataStr) return null;
+      const s = String(dataStr).trim();
+
+      let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (m) {
+        return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      }
+
+      m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+      if (m) {
+        return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
+      }
+
+      const d = new Date(s);
+      return isNaN(d.getTime()) ? null : new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+
+    function calcularDias(dataStr) {
+      const venda = parseDataLocal(dataStr);
+      if (!venda) return null;
+
+      const recompra = new Date(venda);
+      recompra.setDate(recompra.getDate() + 60);
+
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+
+      return Math.ceil((recompra - hoje) / (1000 * 60 * 60 * 24));
+    }
+
+    function temAlertaAtivo(venda) {
+      const status = venda.statusContato || 'ativo';
+      if (status !== 'ativo') return false;
+      const dias = calcularDias(venda.dataCompra);
+      return dias !== null && dias <= 7;
+    }
+
+    function tocarSom() {
+      if (!somAtivo) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.4);
+      } catch (_) {}
+    }
+
+    function atualizarPreviewTotal() {
+      const bruto = Math.max(0, Number(el('valorBruto').value) || 0);
+      const desc = Math.min(bruto, Math.max(0, Number(el('desconto').value) || 0));
+      el('valorFinalPreview').textContent = moeda(Math.max(0, bruto - desc));
+    }
+
+    function salvarStorage() {
+      localStorage.setItem('vendas_minoxidil', JSON.stringify(vendas));
+    }
+
+    function enviarParaGoogleSheets(registro) {
+      if (!GOOGLE_SHEETS_API_URL || GOOGLE_SHEETS_API_URL.includes("COLE_SUA_URL")) return;
+      try {
+        fetch(GOOGLE_SHEETS_API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(registro)
+        });
+      } catch (err) {
+        console.log("Erro ao enviar para o Sheets", err);
+      }
+    }
+
+    async function carregarDaPlanilha(mostrarAviso = false) {
+      if (!GOOGLE_SHEETS_API_URL || GOOGLE_SHEETS_API_URL.includes("COLE_SUA_URL")) return;
+      el('statusSync').textContent = '• Sincronizando...';
+      try {
+        const resp = await fetch(GOOGLE_SHEETS_API_URL);
+        const data = await resp.json();
+        if (Array.isArray(data.vendas) && data.vendas.length > 0) {
+          const statusLocaisPorId = {};
+          vendas.forEach(v => {
+            if (v.id && v.statusContato && v.statusContato !== 'ativo') {
+              statusLocaisPorId[v.id] = v.statusContato;
+            }
+          });
+
+          vendas = data.vendas.map(item => {
+            const kitInfo = KITS_MAP[item.kit] || KITS_MAP['1-frasco'];
+            const bruto = item.valorBruto !== undefined ? Number(item.valorBruto) : kitInfo.valor;
+            const desc = item.desconto !== undefined ? Number(item.desconto) : 0;
+            const fin = item.valorFinal !== undefined ? Number(item.valorFinal) : Math.max(0, bruto - desc);
+            const obsTexto = String(item.observacao || '');
+            let statusInferido = item.statusContato || statusLocaisPorId[item.id] || 'ativo';
+            if (!item.statusContato && !statusLocaisPorId[item.id]) {
+              const lower = obsTexto.toLowerCase();
+              if (lower.includes('não quer') || lower.includes('nao quer')) {
+                statusInferido = 'nao_quer_mais';
+              } else if (lower.includes('não respondeu') || lower.includes('nao respondeu') || lower.includes('sem resposta')) {
+                statusInferido = 'sem_resposta';
+              }
+            }
+            return Object.assign({}, item, {
+              valorBruto: bruto,
+              desconto: desc,
+              valorFinal: fin,
+              canal: item.canal || 'site',
+              statusContato: statusInferido
+            });
+          });
+          salvarStorage();
+          render();
+        }
+        el('statusSync').textContent = '• Nuvem ok';
+        if (mostrarAviso) alert('Dados atualizados com a planilha!');
+      } catch (err) {
+        el('statusSync').textContent = '• Modo local';
+        if (mostrarAviso) alert('Não foi possível atualizar da planilha agora.');
+      }
+    }
+
+    function limparForm() {
+      editandoId = null;
+      el('formTitulo').textContent = '➕ Registrar Nova Venda';
+      el('btnCancelarEdicao').style.display = 'none';
+      el('btnSalvar').textContent = 'Salvar Registro de Venda';
+      el('formVenda').reset();
+      el('canalVenda').value = 'site';
+      el('dataCompra').value = hojeISO();
+      el('kit').value = '1-frasco';
+      el('valorBruto').value = '124.90';
+      el('desconto').value = '0';
+      el('statusContato').value = 'ativo';
+      atualizarPreviewTotal();
+    }
+
+    function renderRelatorio() {
+      const mesSel = el('mesFiltro').value || mesAnoAtualISO();
+      const canalSel = el('canalFiltro').value || 'todos';
+
+      const vendasDoMes = vendas.filter(v => {
+        const dataObj = parseDataLocal(v.dataCompra);
+        const mesItem = dataObj
+          ? dataObj.getFullYear() + '-' + String(dataObj.getMonth() + 1).padStart(2, '0')
+          : String(v.dataCompra || '').slice(0, 7);
+        const bateMes = mesItem === mesSel;
+        const bateCanal = canalSel === 'todos' || (v.canal || 'site') === canalSel;
+        return bateMes && bateCanal;
+      });
+
+      const fat = vendasDoMes.reduce((acc, v) => acc + (Number(v.valorFinal) || 0), 0);
+      const descTotal = vendasDoMes.reduce((acc, v) => acc + (Number(v.desconto) || 0), 0);
+      const qtd = vendasDoMes.length;
+      const ticket = qtd > 0 ? fat / qtd : 0;
+
+      el('kpiFaturamento').textContent = moeda(fat);
+      el('kpiQtdVendas').textContent = qtd;
+      el('kpiTicketMedio').textContent = moeda(ticket);
+      el('kpiDescontos').textContent = moeda(descTotal);
+    }
+
+    window.alternarStatusContato = function(id, novoStatus) {
+      vendas = vendas.map(v => {
+        if (v.id !== id) return v;
+        const atual = v.statusContato || 'ativo';
+        const proximo = atual === novoStatus ? 'ativo' : novoStatus;
+        return Object.assign({}, v, { statusContato: proximo });
+      });
+      salvarStorage();
+      render();
+    };
+
+    function render() {
+      const totalGeral = vendas.reduce((acc, v) => acc + (Number(v.valorFinal) || 0), 0);
+      el('totalFaturado').textContent = moeda(totalGeral);
+
+      renderRelatorio();
+
+      const pendentes = vendas.filter(temAlertaAtivo);
+      const encerrados = vendas.filter(v => (v.statusContato || 'ativo') !== 'ativo');
+
+      el('fTodos').textContent = 'Todos (' + vendas.length + ')';
+      el('fPendentes').textContent = '⚠️ Alertas (' + pendentes.length + ')';
+      el('fEncerrados').textContent = '🚫 / 🔇 Sem retorno (' + encerrados.length + ')';
+
+      if (pendentes.length > 0) {
+        el('alertaBanner').style.display = 'flex';
+        el('alertaTexto').textContent = 'Existem ' + pendentes.length + ' cliente(s) na janela de 60 dias ou vencidos.';
+      } else {
+        el('alertaBanner').style.display = 'none';
+      }
+
+      const filtradas = vendas.filter(v => {
+        const dias = calcularDias(v.dataCompra);
+        const status = v.statusContato || 'ativo';
+        const matchBusca =
+          (v.nome || '').toLowerCase().includes(buscaAtual.toLowerCase()) ||
+          (v.telefone || '').includes(buscaAtual) ||
+          (v.observacao || '').toLowerCase().includes(buscaAtual.toLowerCase());
+
+        if (filtroAtual === 'pendentes') return matchBusca && temAlertaAtivo(v);
+        if (filtroAtual === 'em_dia') return matchBusca && status === 'ativo' && dias !== null && dias > 7;
+        if (filtroAtual === 'encerrados') return matchBusca && status !== 'ativo';
+        return matchBusca;
+      });
+
+      if (filtradas.length === 0) {
+        el('listaVendas').innerHTML = '<div class="card empty">Nenhuma venda encontrada.</div>';
+        return;
+      }
+
+      el('listaVendas').innerHTML = filtradas.map(v => {
+        const dias = calcularDias(v.dataCompra);
+        const status = v.statusContato || 'ativo';
+        const kitInfo = KITS_MAP[v.kit] || KITS_MAP['1-frasco'];
+        const canalTexto = CANAIS_MAP[v.canal] || CANAIS_MAP['site'];
+
+        let cardClass = 'sale-card';
+        if (status === 'nao_quer_mais') {
+          cardClass = 'sale-card nao-quer-mais';
+        } else if (status === 'sem_resposta') {
+          cardClass = 'sale-card sem-resposta';
+        } else if (dias !== null && dias < 0) {
+          cardClass = 'sale-card expired';
+        } else if (dias !== null && dias <= 7) {
+          cardClass = 'sale-card alert';
+        }
+
+        const statusTexto = dias === null
+          ? 'Sem data'
+          : dias < 0
+          ? 'Vencido há ' + Math.abs(dias) + ' dia(s)'
+          : dias <= 7
+          ? 'Recompra em ' + dias + ' dia(s)'
+          : dias + ' dias restantes';
+
+        const sinalBadge = status === 'nao_quer_mais'
+          ? '<span class="badge badge-nao-quer">🚫 Não quer comprar mais</span>'
+          : status === 'sem_resposta'
+          ? '<span class="badge badge-sem-resposta">🔇 Não respondeu mensagens</span>'
+          : '';
+
+        const dataObj = parseDataLocal(v.dataCompra);
+        const dataFormatada = dataObj ? dataObj.toLocaleDateString('pt-BR') : 'Data não informada';
+        const descBadge = Number(v.desconto) > 0
+          ? '<span class="badge badge-neutral">Desc: -' + moeda(v.desconto) + '</span>'
+          : '';
+        const obsHtml = v.observacao
+          ? '<div class="meta" style="margin-top:4px;font-style:italic">💬 ' + v.observacao + '</div>'
+          : '';
+
+        const semRespClass = status === 'sem_resposta' ? 'btn-small btn-active-tag' : 'btn-small';
+        const naoQuerClass = status === 'nao_quer_mais' ? 'btn-small btn-active-tag' : 'btn-small';
+
+        return (
+          '<div class="' + cardClass + '">' +
+            '<div>' +
+              '<div class="badges">' +
+                '<strong>' + v.nome + '</strong>' +
+                sinalBadge +
+                '<span class="badge badge-canal">' + canalTexto + '</span>' +
+                '<span class="badge badge-neutral">' + kitInfo.nome + '</span>' +
+                '<span class="badge">' + moeda(v.valorFinal) + '</span>' +
+                descBadge +
+              '</div>' +
+              '<div class="meta">📞 ' + v.telefone + ' • 📅 Compra: ' + dataFormatada + '</div>' +
+              obsHtml +
+            '</div>' +
+            '<div class="actions">' +
+              '<span class="badge badge-neutral">' + statusTexto + '</span>' +
+              '<button type="button" class="' + semRespClass + '" title="Marcar/desmarcar sem resposta" onclick="alternarStatusContato(\'' + v.id + '\', \'sem_resposta\')">🔇 Sem resposta</button>' +
+              '<button type="button" class="' + naoQuerClass + '" title="Marcar/desmarcar não quer comprar mais" onclick="alternarStatusContato(\'' + v.id + '\', \'nao_quer_mais\')">🚫 Não quer mais</button>' +
+              '<button type="button" class="btn-small" title="Editar" onclick="editarVenda(\'' + v.id + '\')">✏️</button>' +
+              '<button type="button" class="btn-primary btn-small" onclick="chamarWhats(\'' + v.id + '\')">📲 WhatsApp</button>' +
+              '<button type="button" class="btn-small" title="Excluir" onclick="excluirVenda(\'' + v.id + '\')">🗑️</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    window.editarVenda = function(id) {
+      const item = vendas.find(v => v.id === id);
+      if (!item) return;
+      editandoId = item.id;
+      el('formTitulo').textContent = '✏️ Editar Venda';
+      el('btnCancelarEdicao').style.display = 'inline-block';
+      el('btnSalvar').textContent = 'Salvar Alterações da Venda';
+      el('nome').value = item.nome;
+      el('telefone').value = item.telefone;
+      el('canalVenda').value = item.canal || 'site';
+      el('dataCompra').value = item.dataCompra;
+      el('kit').value = item.kit || '1-frasco';
+      el('valorBruto').value = Number(item.valorBruto) || 0;
+      el('desconto').value = Number(item.desconto) || 0;
+      el('statusContato').value = item.statusContato || 'ativo';
+      el('observacao').value = item.observacao || '';
+      atualizarPreviewTotal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.excluirVenda = function(id) {
+      if (!confirm('Deseja realmente remover esta venda?')) return;
+      vendas = vendas.filter(v => v.id !== id);
+      salvarStorage();
+      if (editandoId === id) limparForm();
+      render();
+    };
+
+    window.chamarWhats = function(id) {
+      const item = vendas.find(v => v.id === id);
+      if (!item) return;
+      const fone = String(item.telefone || '').replace(/\D/g, '');
+      const msg =
+        'Olá, ' + item.nome + '! Tudo bem?\n\n' +
+        'Passando para acompanhar seu tratamento com o *Complexo Capilar Raiz Ativa / Minoxidil*.\n\n' +
+        'Já faz quase 60 dias desde o seu último pedido! Para não interromper o crescimento dos fios e manter os resultados, é fundamental garantir o seu novo kit antes que termine.\n\n' +
+        'Podemos enviar o seu novo frasco esta semana?';
+      window.open('https://wa.me/55' + fone + '?text=' + encodeURIComponent(msg), '_blank');
+    };
+
+    el('formVenda').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const bruto = Math.max(0, Number(el('valorBruto').value) || 0);
+      const desc = Math.min(bruto, Math.max(0, Number(el('desconto').value) || 0));
+      const finalValor = Math.max(0, bruto - desc);
+
+      const registro = {
+        id: editandoId || String(Date.now()),
+        nome: el('nome').value.trim(),
+        telefone: el('telefone').value.replace(/\D/g, ''),
+        canal: el('canalVenda').value,
+        dataCompra: el('dataCompra').value,
+        kit: el('kit').value,
+        valorBruto: bruto,
+        desconto: desc,
+        valorFinal: finalValor,
+        statusContato: el('statusContato').value || 'ativo',
+        observacao: el('observacao').value.trim()
+      };
+
+      if (editandoId) {
+        vendas = vendas.map(v => v.id === editandoId ? registro : v);
+      } else {
+        vendas.unshift(registro);
+        enviarParaGoogleSheets(registro);
+      }
+
+      salvarStorage();
+      limparForm();
+      render();
+    });
+
+    el('btnCancelarEdicao').addEventListener('click', limparForm);
+    el('btnAtualizar').addEventListener('click', function() { carregarDaPlanilha(true); });
+
+    el('kit').addEventListener('change', function() {
+      if (!editandoId) {
+        const k = KITS_MAP[this.value] || KITS_MAP['1-frasco'];
+        el('valorBruto').value = k.valor.toFixed(2);
+        el('desconto').value = '0';
+        atualizarPreviewTotal();
+      }
+    });
+
+    el('valorBruto').addEventListener('input', atualizarPreviewTotal);
+    el('desconto').addEventListener('input', atualizarPreviewTotal);
+    el('mesFiltro').addEventListener('change', renderRelatorio);
+    el('canalFiltro').addEventListener('change', renderRelatorio);
+
+    document.querySelectorAll('[data-pct]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const pct = Number(this.getAttribute('data-pct'));
+        const bruto = Number(el('valorBruto').value) || 0;
+        el('desconto').value = ((bruto * pct) / 100).toFixed(2);
+        atualizarPreviewTotal();
+      });
+    });
+
+    document.querySelectorAll('[data-desc]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const val = Number(this.getAttribute('data-desc'));
+        const bruto = Number(el('valorBruto').value) || 0;
+        el('desconto').value = Math.min(bruto, val).toFixed(2);
+        atualizarPreviewTotal();
+      });
+    });
+
+    el('btnLimparDesc').addEventListener('click', function() {
+      el('desconto').value = '0';
+      atualizarPreviewTotal();
+    });
+
+    el('busca').addEventListener('input', function() {
+      buscaAtual = this.value;
+      render();
+    });
+
+    document.querySelectorAll('[data-filtro]').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('[data-filtro]').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        filtroAtual = this.getAttribute('data-filtro');
+        render();
+      });
+    });
+
+    el('btnSom').addEventListener('click', function() {
+      somAtivo = !somAtivo;
+      this.textContent = somAtivo ? '🔔 Som Ativo' : '🔕 Som Mudo';
+    });
+
+    el('btnTestarSom').addEventListener('click', function() {
+      const anterior = somAtivo;
+      somAtivo = true;
+      tocarSom();
+      somAtivo = anterior;
+    });
+
+    el('btnTema').addEventListener('click', function() {
+      document.body.classList.toggle('dark');
+      const escuro = document.body.classList.contains('dark');
+      localStorage.setItem('tema_escuro', escuro ? 'true' : 'false');
+      this.textContent = escuro ? '☀️ Claro' : '🌙 Escuro';
+    });
+
+    el('btnNotif').addEventListener('click', function() {
+      if ('Notification' in window && Notification.permission !== 'granted') {
+        Notification.requestPermission();
+      }
+    });
+
+    el('btnExportar').addEventListener('click', function() {
+      const payload = { sistema: 'Raiz Ativa & Minoxidil', exportadoEm: new Date().toISOString(), vendas };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'backup-raiz-ativa-' + hojeISO() + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    el('btnImportar').addEventListener('click', function() {
+      el('inputArquivo').click();
+    });
+
+    el('inputArquivo').addEventListener('change', function(e) {
+      const arq = e.target.files && e.target.files[0];
+      if (!arq) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          const lista = Array.isArray(parsed) ? parsed : Array.isArray(parsed.vendas) ? parsed.vendas : null;
+          if (!lista) return alert('Arquivo inválido.');
+          vendas = lista;
+          salvarStorage();
+          render();
+          alert('Backup importado com sucesso!');
+        } catch (_) {
+          alert('Erro ao ler arquivo de backup.');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(arq);
+    });
+
+    try {
+      const salvas = JSON.parse(localStorage.getItem('vendas_minoxidil') || '[]');
+      if (Array.isArray(salvas)) {
+        vendas = salvas.map(item => {
+          const kitInfo = KITS_MAP[item.kit] || KITS_MAP['1-frasco'];
+          const bruto = item.valorBruto !== undefined ? Number(item.valorBruto) : kitInfo.valor;
+          const desc = item.desconto !== undefined ? Number(item.desconto) : 0;
+          const fin = item.valorFinal !== undefined ? Number(item.valorFinal) : Math.max(0, bruto - desc);
+          const canal = item.canal || 'site';
+          const statusContato = item.statusContato || 'ativo';
+          return Object.assign({}, item, {
+            valorBruto: bruto,
+            desconto: desc,
+            valorFinal: fin,
+            canal: canal,
+            statusContato: statusContato
+          });
+        });
+      }
+    } catch (_) {
+      vendas = [];
+    }
+
+    if (localStorage.getItem('tema_escuro') === 'true') {
+      document.body.classList.add('dark');
+      el('btnTema').textContent = '☀️ Claro';
+    }
+
+    el('mesFiltro').value = mesAnoAtualISO();
+    el('dataCompra').value = hojeISO();
+    atualizarPreviewTotal();
+    render();
+    carregarDaPlanilha(false);
+
+    if (vendas.some(temAlertaAtivo)) {
+      tocarSom();
+    }
+  </script>
+</body>
+</html>
