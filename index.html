@@ -346,7 +346,7 @@
       </div>
     </div>
 
-    <!-- Bloco de Relatório do Mês -->
+    <!-- Relatório do Mês -->
     <div class="report-card">
       <div class="report-header">
         <h2 style="margin:0;font-size:16px;display:flex;align-items:center;gap:8px">
@@ -468,6 +468,9 @@
   </div>
 
   <script>
+    // Cole aqui o seu URL do Apps Script copiado do Passo 1 entre as aspas:
+    const GOOGLE_SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbwqFImAmdbu0gfG2CUNhen4MBGJS-Nwd-Zmc6BGVqBoFgsTyLKZRKbab0e6HcjgpYvp/exec";
+
     const KITS_MAP = {
       '1-frasco': { nome: '1 Frasco (30-60 dias)', valor: 124.90 },
       '3-frascos': { nome: 'Kit 3 Frascos (Tratamento 6 Meses)', valor: 299.00 },
@@ -531,6 +534,20 @@
 
     function salvarStorage() {
       localStorage.setItem('vendas_minoxidil', JSON.stringify(vendas));
+    }
+
+    function enviarParaGoogleSheets(registro) {
+      if (!GOOGLE_SHEETS_API_URL || GOOGLE_SHEETS_API_URL.includes("COLE_SEU_LINK")) return;
+      try {
+        fetch(GOOGLE_SHEETS_API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(registro)
+        });
+      } catch (err) {
+        console.log("Erro ao enviar para o Sheets", err);
+      }
     }
 
     function limparForm() {
@@ -694,6 +711,7 @@
         vendas = vendas.map(v => v.id === editandoId ? registro : v);
       } else {
         vendas.unshift(registro);
+        enviarParaGoogleSheets(registro);
       }
 
       salvarStorage();
